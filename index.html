@@ -186,6 +186,29 @@ blockquote{font-family:'Cormorant Garamond';font-style:italic;font-size:clamp(24
 .invite p{color:var(--muted);max-width:520px;margin:16px auto 0;font-family:'Cormorant Garamond';font-style:italic;font-size:20px}
 .sealmsg{margin-top:22px;color:var(--gold-soft);font-family:'Cormorant Garamond';font-style:italic;font-size:21px;min-height:30px}
 
+/* hall of shame */
+.shame{position:relative;max-width:900px;margin:0 auto;border:1px solid rgba(212,175,55,.35);border-radius:22px;padding:52px 46px 46px;
+  background:linear-gradient(180deg,rgba(212,175,55,.08),rgba(255,255,255,.01));box-shadow:0 30px 80px rgba(0,0,0,.55)}
+@media(max-width:640px){.shame{padding:42px 20px 32px}}
+.shame-stamp{position:absolute;top:-17px;right:28px;transform:rotate(6deg);background:var(--ink);border:2px solid #c0463a;color:#e86a5c;
+  font-family:'Cinzel';font-weight:900;letter-spacing:4px;font-size:13px;padding:6px 16px;border-radius:6px;box-shadow:0 0 22px rgba(192,70,58,.35)}
+.shame p{color:#d8cfb8;font-size:16px;margin-top:16px}
+.shame p.shame-lede{font-family:'Cormorant Garamond';font-size:clamp(22px,3.2vw,29px);color:var(--cream);line-height:1.4;margin-top:0}
+.shame p b{color:var(--gold-soft);font-weight:600}
+.shame-h{font-family:'Cinzel';letter-spacing:3px;font-size:13px;text-transform:uppercase;color:var(--gold);margin:38px 0 16px}
+.counts{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:760px){.counts{grid-template-columns:1fr}}
+.count{border-left:2px solid var(--gold);padding:14px 18px;background:rgba(212,175,55,.05);border-radius:0 12px 12px 0;transition:transform .25s,background .25s}
+.count:hover{transform:translateX(6px);background:rgba(212,175,55,.11)}
+.count .cn{font-family:'Cinzel';font-weight:800;font-size:12px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.shame .count p{margin-top:6px;font-size:15px}
+.shame-q{margin-top:22px;padding:26px 0;border-top:1px solid rgba(212,175,55,.25);border-bottom:1px solid rgba(212,175,55,.25);text-align:center}
+.verdict{margin-top:38px;text-align:center}
+.verdict .vl{letter-spacing:6px;text-transform:uppercase;font-size:11px;color:var(--gold)}
+.verdict .vy{font-family:'Cinzel';font-weight:900;font-size:clamp(56px,10vw,96px);line-height:1.1;
+  background:linear-gradient(180deg,#fff7e0,var(--gold) 55%,var(--gold-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+.shame .verdict p{max-width:560px;margin:8px auto 0;color:var(--muted);font-family:'Cormorant Garamond';font-style:italic;font-size:19px}
+
 footer{text-align:center;padding:60px 20px 40px;color:var(--muted);font-size:12px;letter-spacing:2px;position:relative;z-index:3}
 footer .crest-f{color:var(--gold);font-family:'Cinzel';letter-spacing:4px;margin-bottom:14px}
 .fine{font-size:10px;color:#5a5648;max-width:640px;margin:18px auto 0;line-height:1.7;font-style:italic;font-family:'Cormorant Garamond'}
@@ -232,8 +255,49 @@ footer .crest-f{color:var(--gold);font-family:'Cinzel';letter-spacing:4px;margin
     </div>
   </div>
 
+  <!-- HALL OF SHAME -->
+  <section class="wrap" id="shame" style="padding-top:70px">
+    <div class="sec-head reveal" v-reveal>
+      <div class="eye">Breaking · Just Inducted</div>
+      <h2>The Hall Of Shame</h2>
+      <div class="sub">Forbes 30 Under 30 · newest, richest, most insufferable</div>
+    </div>
+    <article class="shame reveal" v-reveal>
+      <div class="shame-stamp">INDUCTED</div>
+      <p class="shame-lede">The Forbes 30 Under 30 Hall of Shame has welcomed its newest, richest, and most insufferable inductee: <b>Anubhav “Maalik” Gupta</b>.</p>
+      <p>Known to his colleagues simply as Maalik, Anubhav is believed to be the only Temple employee who comes to work not for a salary but “to stay grounded.” Sources confirm he once tried to pay for office chai <b>with a cheque</b>.</p>
+
+      <h3 class="shame-h">The selection committee cited his many offences</h3>
+      <ol class="counts">
+        <li class="count" v-for="(c,i) in counts">
+          <div class="cn">Count {{ i+1 }}</div>
+          <p v-html="c"></p>
+        </li>
+      </ol>
+
+      <h3 class="shame-h">The ceremony</h3>
+      <p>At the ceremony, Maalik arrived fashionably late, explaining that <b>his driver’s driver</b> had taken a wrong turn. He thanked “the little people,” then paused and clarified, <b>“Not you guys. Smaller.”</b></p>
+
+      <h3 class="shame-h">The investigation</h3>
+      <p>Investigators are still unsure how Maalik came into such wealth. Some say ESOPs. Some say inheritance. The leading theory is that he quietly charges a <b>₹2 platform fee</b> every time a colleague says his name.</p>
+      <p>When asked whether money had changed him, Maalik smiled humbly and said:</p>
+      <div class="shame-q">
+        <blockquote>“Absolutely not. I still fly economy. Of my own airline.”</blockquote>
+        <div class="by">— Anubhav “Maalik” Gupta</div>
+      </div>
+
+      <div class="verdict">
+        <div class="vl">Eligible For Parole</div>
+        <div class="vy">2091</div>
+        <p>He will be eligible for parole once he finishes counting his assets, which experts estimate will take until 2091.</p>
+      </div>
+    </article>
+  </section>
+
+  <div class="wrap"><div class="rule"></div></div>
+
   <!-- STATS -->
-  <section class="wrap" style="padding-top:70px">
+  <section class="wrap">
     <div class="sec-head reveal" v-reveal>
       <div class="eye">The Ledger</div>
       <h2>By The Numbers</h2>
@@ -369,7 +433,15 @@ createApp({
       nameLetters:'DON ANUBHAV'.split(''),
       typed:'', typeTarget:'They call him The Gentleman of Gold', typeI:0,
       lede:'Humble beginnings at Delhi Technological University. Today, an empire so vast the accountants have simply started rounding up. He does not chase money. Money files a formal request and waits in the lobby.',
-      links:[{t:'Empire',h:'#empire'},{t:'Fleet',h:'#fleet'},{t:'Wisdom',h:'#wisdom'},{t:'Code',h:'#code'},{t:'Invitation',h:'#invite'}],
+      counts:[
+        'During his Zomato days, Maalik reportedly ordered food from the app he was building and tipped the delivery partner in stock options. <b>His own.</b>',
+        'He refers to his laptop as <b>“one of the laptops.”</b>',
+        'When asked to fix a memory leak, he asked if they could <b>“just buy more memory. For the whole country.”</b>',
+        'He calls the office pantry <b>“the staff canteen,”</b> even though he is also staff.',
+        'Witnesses claim he asked HR whether his salary could be <b>“rounded off,”</b> because the numbers were cluttering his bank app.',
+        'He described the Forbes list as “a nice gesture” and asked whether there was a <b>30 Under 30 list for people who could buy Forbes.</b>'
+      ],
+      links:[{t:'Hall of Shame',h:'#shame'},{t:'Empire',h:'#empire'},{t:'Fleet',h:'#fleet'},{t:'Wisdom',h:'#wisdom'},{t:'Code',h:'#code'},{t:'Invitation',h:'#invite'}],
       aliases:['El Jefe','The Architect','Patron Saint of Side Projects','Lord of the Null Pointer'],
       ribbon:['DISCRETION','OPULENCE','LOYALTY','GOLD','POWER','GOOD TASTE','MORE GOLD'],
       motes:[], coins:[], coinId:0,
